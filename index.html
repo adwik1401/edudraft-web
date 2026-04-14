@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EduDraft — AI-powered worksheets for Indian teachers, delivered on WhatsApp in 60 seconds." />
+  <title>EduDraft — Worksheets in 60 Seconds</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-light: #EEF2FF;
+      --amber: #F59E0B;
+      --amber-light: #FFFBEB;
+      --gray-50: #F9FAFB;
+      --gray-100: #F3F4F6;
+      --gray-400: #9CA3AF;
+      --gray-600: #4B5563;
+      --gray-900: #111827;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--gray-900);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gray-100);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .logo { font-size: 1.2rem; font-weight: 700; color: var(--indigo); letter-spacing: -0.5px; }
+    .logo span { color: var(--amber); }
+    .nav-cta {
+      background: #25D366; color: var(--white);
+      padding: 8px 18px; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+    .nav-cta svg { width: 16px; height: 16px; fill: white; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, var(--indigo-light) 0%, var(--white) 60%);
+      padding: 80px 24px 72px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--amber-light); color: #92400E;
+      border: 1px solid #FDE68A;
+      border-radius: 999px; padding: 4px 14px;
+      font-size: 0.8rem; font-weight: 600;
+      margin-bottom: 24px; letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800; letter-spacing: -1px;
+      line-height: 1.15; color: var(--gray-900);
+      max-width: 720px; margin: 0 auto 20px;
+    }
+    .hero h1 em { color: var(--indigo); font-style: normal; }
+    .hero p {
+      font-size: 1.1rem; color: var(--gray-600);
+      max-width: 520px; margin: 0 auto 36px;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366; color: var(--white);
+      padding: 14px 28px; border-radius: 12px;
+      font-size: 1rem; font-weight: 700;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
+    .hero-cta svg { width: 22px; height: 22px; fill: white; }
+    .hero-sub {
+      margin-top: 14px; font-size: 0.82rem; color: var(--gray-400);
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 72px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; color: var(--indigo);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800; letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      font-size: 1rem; color: var(--gray-600);
+      max-width: 520px; margin-bottom: 48px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--gray-50); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+    }
+    .step {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: 16px; padding: 28px 24px;
+    }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--indigo); color: white;
+      font-size: 0.9rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: 0.9rem; color: var(--gray-600); }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .feature {
+      border: 1px solid var(--gray-100);
+      border-radius: 16px; padding: 24px;
+      transition: box-shadow 0.2s;
+    }
+    .feature:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    .feature-icon {
+      font-size: 1.6rem; margin-bottom: 12px;
+    }
+    .feature h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .feature p { font-size: 0.88rem; color: var(--gray-600); }
+
+    /* ── WHO IT'S FOR ── */
+    .for { background: var(--indigo); color: var(--white); }
+    .for .section-label { color: var(--amber); }
+    .for .section-title { color: var(--white); }
+    .for .section-sub { color: rgba(255,255,255,0.75); }
+    .for-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .for-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px; padding: 20px;
+    }
+    .for-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .for-card p { font-size: 0.85rem; color: rgba(255,255,255,0.72); }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--amber-light);
+      border-top: 1px solid #FDE68A;
+      border-bottom: 1px solid #FDE68A;
+      text-align: center;
+      padding: 60px 24px;
+    }
+    .cta-band h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800; letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .cta-band p { color: var(--gray-600); margin-bottom: 28px; font-size: 1rem; }
+    .cta-band .hero-cta { font-size: 1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--gray-900); color: rgba(255,255,255,0.5);
+      padding: 32px 24px; text-align: center;
+      font-size: 0.82rem;
+    }
+    footer a { color: rgba(255,255,255,0.6); }
+    footer a:hover { color: white; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-logo { color: white; font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+
+    @media (max-width: 600px) {
+      .nav-cta span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Edu<span>Draft</span></div>
+    <a class="nav-cta" href="https://wa.me/XXXXXXXXXX?text=Hi" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.534 5.857L.057 23.428a.5.5 0 0 0 .609.61l5.733-1.505A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 0 1-5.028-1.382l-.36-.214-3.733.979.997-3.645-.235-.375A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+      <span>Try on WhatsApp</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Free for Indian Teachers</div>
+  <h1>Custom worksheets for your class,<br/><em>ready in 60 seconds.</em></h1>
+  <p>Just send a WhatsApp message. EduDraft builds a print-ready PDF worksheet tailored to your board, class, and topic — powered by AI.</p>
+  <a class="hero-cta" href="https://wa.me/XXXXXXXXXX?text=Hi" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.534 5.857L.057 23.428a.5.5 0 0 0 .609.61l5.733-1.505A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 0 1-5.028-1.382l-.36-.214-3.733.979.997-3.645-.235-.375A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+    Try on WhatsApp — It's Free
+  </a>
+  <p class="hero-sub">No app download. No login. Works on any phone.</p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-inner">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">Three steps to a ready worksheet</h2>
+    <p class="section-sub">No forms, no software, no waiting. Just WhatsApp.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Message EduDraft on WhatsApp</h3>
+        <p>Say hi. EduDraft asks for your board, class, subject, and topic — all through simple tap menus.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Pick your question types</h3>
+        <p>Choose MCQs, fill-in-the-blanks, short answer, or long answer. Set how many questions per section and the difficulty level.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Get your PDF in 60 seconds</h3>
+        <p>A branded, print-ready A4 PDF lands right in your WhatsApp chat. Print and distribute.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">Built for the Indian classroom</h2>
+    <p class="section-sub">Every feature designed around how Indian teachers actually work.</p>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">📋</div>
+        <h3>Board-aware questions</h3>
+        <p>CBSE, ICSE, and State Board curricula — questions are generated to match the right syllabus and tone.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🧠</div>
+        <h3>Cognitive level control</h3>
+        <p>Choose Recall, Application, Analysis, or a Balanced Mix — aligned to Bloom's Taxonomy.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📄</div>
+        <h3>Multi-section papers</h3>
+        <p>Build a complete question paper with up to 5 sections, each with different types and difficulty levels.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔑</div>
+        <h3>Answer key included</h3>
+        <p>Optionally include an answer key in the same PDF — saves you from creating a separate sheet.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📸</div>
+        <h3>Image-based topics</h3>
+        <p>Send a photo of a textbook page or diagram — EduDraft generates questions directly from the image.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>60-second delivery</h3>
+        <p>From topic to PDF in under a minute. No account needed, no app to install.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="for">
+  <div class="section-inner">
+    <div class="section-label">Who it's for</div>
+    <h2 class="section-title">Made for every Indian teacher</h2>
+    <p class="section-sub">Whether you teach in a metro school or a small-town classroom, EduDraft works for you.</p>
+    <div class="for-grid">
+      <div class="for-card">
+        <h3>Primary School Teachers</h3>
+        <p>Simple, clear worksheets for Classes 1–5 across all subjects.</p>
+      </div>
+      <div class="for-card">
+        <h3>Middle School Teachers</h3>
+        <p>Concept-based questions for Classes 6–8 with CBSE/ICSE alignment.</p>
+      </div>
+      <div class="for-card">
+        <h3>Secondary School Teachers</h3>
+        <p>Board exam-style papers for Classes 9–10 with full section control.</p>
+      </div>
+      <div class="for-card">
+        <h3>Coaching &amp; Tuition Centers</h3>
+        <p>Generate practice sets quickly for multiple batches and subjects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <h2>Ready to save hours every week?</h2>
+  <p>Join teachers already using EduDraft to build better worksheets, faster.</p>
+  <a class="hero-cta" href="https://wa.me/XXXXXXXXXX?text=Hi" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.534 5.857L.057 23.428a.5.5 0 0 0 .609.61l5.733-1.505A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 0 1-5.028-1.382l-.36-.214-3.733.979.997-3.645-.235-.375A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+    Try EduDraft Free on WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">EduDraft</div>
+    <p>A product by <a href="https://easolab.com" target="_blank">Easo Lab</a> &nbsp;·&nbsp;
+    <a href="https://edudraft-production.up.railway.app/privacy">Privacy Policy</a> &nbsp;·&nbsp;
+    <a href="mailto:info@easolab.com">info@easolab.com</a></p>
+    <p style="margin-top:8px;">© 2026 Easo Lab. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
